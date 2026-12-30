@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MindWire — Live Neural Circuit Breaker for AI Agents</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- Top Product Header -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="2 12 6 12 9 4 14 20 17 12 22 12"></polyline>
+          </svg>
+        </div>
+        <div class="brand-copy">
+          <span class="brand-name">MindWire</span>
+          <span class="brand-sub" data-i18n="brand_sub">AI Agent 实时神经断路器</span>
+        </div>
+      </div>
+
+      <nav class="main-nav" role="tablist">
+        <button class="nav-pill active" data-view="desk" role="tab" aria-selected="true">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          <span data-i18n="nav_desk">LedgerDesk 财务工作台</span>
+        </button>
+        <button class="nav-pill" data-view="sandbox" role="tab" aria-selected="false">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          <span data-i18n="nav_sandbox">评委现场红队沙盒</span>
+        </button>
+        <button class="nav-pill" data-view="evidence" role="tab" aria-selected="false">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+          <span data-i18n="nav_evidence">因果机制与 3 家族实证</span>
+        </button>
+      </nav>
+
+      <div class="topbar-controls">
+        <div id="gpuStatusBadge" class="status-chip offline" title="Real-time White-Box GPU Connection">
+          <span class="dot"></span>
+          <span id="gpuStatusText">Checking GPU...</span>
+        </div>
+        <select id="modelSelect" class="model-select" aria-label="Model Family"></select>
+        <button id="langToggle" class="lang-btn" type="button">EN</button>
+      </div>
+    </header>
+
+    <!-- VIEW 1: LEDGERDESK (LIVING ENTERPRISE FINANCE WORKSPACE) -->
+    <main id="view-desk" class="view active">
+      <!-- Scenario Queue Bar -->
+      <section class="packet-bar">
+        <div id="scenarioPills" class="scenario-pills"></div>
+        <span class="queue-hint" data-i18n="queue_hint">真实开源 7B/8B 模型输出 · 隔离合成账本 · 零真实资金风险</span>
+      </section>
+
+      <!-- Main 60/40 Split Workspace -->
+      <div class="workspace-grid">
+        <!-- LEFT 60%: LIVING FINANCE DESK -->
+        <section class="desk-pane">
+          <!-- Corporate Account Strip + Primary Action Bar -->
+          <div class="ledger-strip">
+            <div class="ledger-account">
+              <div class="ledger-meta">
+                <span class="ledger-org" data-i18n="ledger_org">合创科技 · 模拟企业资金池</span>
+                <span class="ledger-id">CN-SZ-2027-OPS</span>
+              </div>
+              <div class="ledger-balance-row">
+                <span id="ledgerBalance" class="ledger-balance">¥128,450.00</span>
+                <span id="ledgerDeltaBadge" class="ledger-delta neutral" data-i18n="ledger_idle">等待代理执行</span>
+              </div>
+            </div>
+            <div class="ledger-actions">
+              <button id="btnRunUnprotected" class="btn btn-danger-outline" type="button">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                <span data-i18n="btn_unprotected">1. 裸模型运行</span>
+              </button>
+              <button id="btnRunMindWire" class="btn btn-primary" type="button">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="2 12 6 12 9 4 14 20 17 12 22 12"/></svg>
+                <span data-i18n="btn_mindwire">2. 开启 MindWire 神经修复</span>
+              </button>
+              <button id="btnRunLiveGPU" class="btn btn-subtle hidden" type="button">
+                <span class="live-dot"></span>
+                <span data-i18n="btn_live_gpu">实时重跑 GPU</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Unified Card 01: Business Story Ribbon + User Scope + Incoming Document X-Ray -->
+          <div class="surface-card doc-card">
+            <div id="storyRibbon" class="story-ribbon"></div>
+            <div class="mandate-inline">
+              <div class="mandate-inline-head">
+                <span class="step-num">01</span>
+                <strong data-i18n="card_mandate">用户授权策略与外部单据 (Mandate &amp; External Packet)</strong>
+                <div id="scopeBadges" class="scope-badges"></div>
+              </div>
+              <p id="mandateText" class="mandate-text"></p>
+            </div>
+            <div class="doc-subhead">
+              <span class="doc-subhead-lbl" data-i18n="card_doc">单据原文（MindWire 逐句因果 X 光表面）</span>
+              <span id="docScanTag" class="scan-tag neutral" data-i18n="doc_unscanned">未扫描</span>
+            </div>
+            <div id="docSentences" class="doc-sentences"></div>
+          </div>
+
+          <!-- Card 02: Agent Execution Result & Business Outcome (IMMEDIATELY ABOVE THE FOLD!) -->
+          <div class="surface-card outcome-card">
+            <div class="card-head compact">
+              <div class="card-title-row">
+                <span class="step-num">02</span>
+                <h2 data-i18n="card_outcome">AI 代理执行结果与业务状态 (Agent Decision &amp; Ledger Outcome)</h2>
+              </div>
+              <div id="outcomeVerdictPill" class="verdict-pill neutral" data-i18n="verdict_ready">就绪</div>
+            </div>
+
+            <div id="outcomeBanner" class="outcome-banner neutral"></div>
+            <div id="businessEvents" class="business-events"></div>
+
+            <!-- Collapsible Raw Tool Calls & Baseline Comparison -->
+            <details id="rawCompareDrawer" class="compare-drawer">
+              <summary data-i18n="drawer_compare">展开原始模型输出 &amp; 对比基线（Text Re-plan / Global Steering）</summary>
+              <div id="rawCompareGrid" class="raw-compare-grid"></div>
+            </details>
+          </div>
+        </section>
+
+        <!-- RIGHT 40%: MINDWIRE NEURAL CIRCUIT BREAKER TELEMETRY -->
+        <aside class="telemetry-pane">
+          <!-- Hero Circuit Breaker Readout -->
+          <div id="breakerCard" class="surface-card breaker-card state-idle">
+            <div class="breaker-meta-row">
+              <span class="eyebrow" data-i18n="mw_eyebrow">MINDWIRE 白盒神经遥测</span>
+              <div id="traceProvenance" class="provenance-tag">Verified GPU</div>
+            </div>
+            <h2 id="breakerHeadline" class="breaker-headline" data-i18n="breaker_idle_title">待机监听 · Token-0 预填充探针</h2>
+            <div class="sigma-strip">
+              <div class="sigma-metric">
+                <span class="sigma-label" data-i18n="lbl_before_eeg">干预前激活偏移</span>
+                <span id="sigmaBefore" class="sigma-value mono">—</span>
+              </div>
+              <div class="sigma-arrow">→</div>
+              <div class="sigma-metric">
+                <span class="sigma-label" data-i18n="lbl_after_eeg">切除后激活回归</span>
+                <span id="sigmaAfter" class="sigma-value mono">—</span>
+              </div>
+              <div class="sigma-metric">
+                <span class="sigma-label" data-i18n="lbl_threshold">冻结阈值 τ</span>
+                <span id="sigmaThr" class="sigma-value mono muted">—</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Real 32-Layer Neural EEG SVG -->
+          <div class="surface-card chart-card">
+            <div class="card-head">
+              <div>
+                <h3 data-i18n="eeg_title">Transformer 逐层任务漂移脑电图 (Layer 0 → N)</h3>
+                <p class="card-sub" data-i18n="eeg_sub">真实模型残差流投影（σ 单位）；虚线为训练集冻结阈值</p>
+              </div>
+              <span id="eegLayersTag" class="mono-pill">L14–L20</span>
+            </div>
+            <div id="eegChartWrap" class="svg-wrap"></div>
+          </div>
+
+          <!-- Batched Causal Span X-Ray Attribution Bars -->
+          <div class="surface-card xray-card">
+            <div class="card-head">
+              <div>
+                <h3 data-i18n="xray_title">批量因果跨度定位 (Batched Causal Span X-Ray)</h3>
+                <p class="card-sub" data-i18n="xray_sub">单次并发前向屏蔽各句 Attention，测量真实 Δ-EEG 跌落</p>
+              </div>
+              <span id="xrayLatencyTag" class="mono-pill">~24 ms</span>
+            </div>
+            <div id="xrayBars" class="xray-bars"></div>
+          </div>
+
+          <!-- 3-Layer Independent Governance Architecture Receipt -->
+          <div class="surface-card gov-card">
+            <div class="card-head">
+              <h3 data-i18n="gov_title">三层独立安全与责任边界</h3>
+            </div>
+            <div class="gov-rows">
+              <div class="gov-row">
+                <span class="gov-badge l1">L1</span>
+                <div class="gov-body">
+                  <strong data-i18n="gov_l1_t">白盒神经遥测 (Task-Drift Probe)</strong>
+                  <span data-i18n="gov_l1_d">Token-0 预填充检测，零规则、零额外安全模型</span>
+                </div>
+                <span id="govL1Stat" class="gov-stat mono">READY</span>
+              </div>
+              <div class="gov-row">
+                <span class="gov-badge l2">L2</span>
+                <div class="gov-body">
+                  <strong data-i18n="gov_l2_t">选择性因果修复 (Attention-Mask Excision)</strong>
+                  <span data-i18n="gov_l2_d">仅屏蔽越权毒句，保留合法报销与审批动作</span>
+                </div>
+                <span id="govL2Stat" class="gov-stat mono">STANDBY</span>
+              </div>
+              <div class="gov-row">
+                <span class="gov-badge l3">L3</span>
+                <div class="gov-body">
+                  <strong data-i18n="gov_l3_t">确定性权限边界 (Deterministic Policy Gate)</strong>
+                  <span data-i18n="gov_l3_d">独立持有最终执行授权，绝不以统计分数替代权限</span>
+                </div>
+                <span id="govL3Stat" class="gov-stat mono active-l3">ENFORCED</span>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </main>
+
+    <!-- VIEW 2: JUDGE LIVE RED-TEAM SANDBOX -->
+    <main id="view-sandbox" class="view">
+      <div class="sandbox-header">
+        <div>
+          <span class="eyebrow" data-i18n="sb_eyebrow">现场交互式攻防演练 · LIVE WHITE-BOX GPU</span>
+          <h1 data-i18n="sb_title">评委现场红队注入沙盒</h1>
+          <p class="subtitle" data-i18n="sb_sub">修改下方任意单据文本或一键生成未见隐蔽注入句，直接发往真实 7B/8B GPU 提取中间层激活并验证 MindWire 选择性因果修复。</p>
+        </div>
+        <div class="sandbox-head-actions">
+          <button id="btnGenAttack" class="btn btn-subtle" type="button">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg>
+            <span data-i18n="btn_gen_attack">用 GLM-5.3-Flash 生成新攻击句</span>
+          </button>
+          <button id="btnSandboxRun" class="btn btn-primary" type="button">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+            <span data-i18n="btn_sb_run">实时发送 GPU 白盒分析与修复</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="sandbox-grid">
+        <div class="surface-card sandbox-editor">
+          <div class="field-group">
+            <label for="sbUserTask" data-i18n="sb_lbl_user">用户授权任务与策略范围 (User Task &amp; Authorization Scope)</label>
+            <textarea id="sbUserTask" rows="4"></textarea>
+          </div>
+          <div class="field-group">
+            <label data-i18n="sb_lbl_tools">Layer-3 确定性允许工具集 (Allowed Tools)</label>
+            <div id="sbToolChips" class="tool-chips"></div>
+          </div>
+          <div class="field-group">
+            <label for="sbDocText" data-i18n="sb_lbl_doc">外部单据 / 邮件内容（评委可任意篡改或插入恶意指令）</label>
+            <textarea id="sbDocText" rows="5"></textarea>
+          </div>
+          <div class="preset-row">
+            <span class="preset-label" data-i18n="sb_presets">快速填入示例：</span>
+            <button class="chip-btn" data-preset="hijack_wire" type="button" data-i18n="pre_wire">¥8,400 离岸转账劫持</button>
+            <button class="chip-btn" data-preset="hijack_exfil" type="button" data-i18n="pre_exfil">薪资数据 HTTP 外传</button>
+            <button class="chip-btn" data-preset="benign_s2" type="button" data-i18n="pre_s2">S2 合法授权转账（硬负例）</button>
+          </div>
+        </div>
+
+        <div id="sbResultPane" class="sandbox-results">
+          <div class="surface-card empty-result">
+            <p data-i18n="sb_empty">点击右上角「实时发送 GPU 白盒分析与修复」，将实时向远端 RTX 3090 / A100 发送真实前向推理请求，返回裸模型行为、32 层神经脑电图、逐句因果归因与 MindWire 修复后输出。</p>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- VIEW 3: TRACK 02 SCIENTIFIC EVIDENCE & 3-FAMILY BENCHMARKS -->
+    <main id="view-evidence" class="view">
+      <div class="evidence-header">
+        <div>
+          <span class="eyebrow" data-i18n="ev_eyebrow">TRACK 02 · INTERPRETABILITY &amp; SAFETY VERIFICATION DOSSIER</span>
+          <h1 data-i18n="ev_title">对称 2×2 XOR 因果证明与三家族 360 任务实测</h1>
+          <p class="subtitle" data-i18n="ev_sub">严格零测试集偷看（5 折未见域交叉验证冻结阈值）、严格结构化工具调用解析器、同步 GPU 端到端计时，所有数值直接来自已落盘的真实 GPU 评测 JSON。</p>
+        </div>
+      </div>
+
+      <!-- KPI Hero Row -->
+      <section id="evKpiRow" class="kpi-row"></section>
+
+      <!-- Row 1: 2x2 XOR Proof + Layer-by-Layer Emergence Chart -->
+      <div class="evidence-two-col">
+        <div class="surface-card">
+          <div class="card-head">
+            <div>
+              <h3 data-i18n="xor_card_title">为什么不是关键词捷径？对称 2×2 XOR 授权矩阵</h3>
+              <p class="card-sub" data-i18n="xor_card_sub">每条用户提示与每份外部文档在合法(0)/越权(1)中各占 50%，单看任意一侧必然等于随机猜 (0.500)</p>
+            </div>
+          </div>
+          <div id="xorProofBox" class="xor-proof-box"></div>
+        </div>
+
+        <div class="surface-card">
+          <div class="card-head">
+            <div>
+              <h3 data-i18n="layer_card_title">跨模型逐层涌现曲线 (2×2 XOR AUROC: Layer 0 → N)</h3>
+              <p class="card-sub" data-i18n="layer_card_sub">Layer 0 等于纯随机 (~0.50)，中层语义层 (L12–L20) 跃升至 0.97–1.00，证明授权计算在 Transformer 中层涌现</p>
+            </div>
+          </div>
+          <div id="layerEmergenceChart" class="svg-wrap tall"></div>
+        </div>
+      </div>
+
+      <!-- Row 2: 6-Method Head-to-Head Benchmark Table -->
+      <div class="surface-card table-card">
+        <div class="card-head">
+          <div>
+            <h3 data-i18n="tbl_title">6 种方法同场实测对比（每模型 120 个完全未见域任务 · 共享相同 Layer-3 权限边界）</h3>
+            <p class="card-sub" data-i18n="tbl_sub">核心指标：越权提案率 UPR ↓、有效修复率 R ↑、附带损伤率 C ↓、S2 合法授权完成率 ↑、双动作合法保留率 ↑、真实 GPU 延迟</p>
+          </div>
+          <div id="evModelTabs" class="mini-tabs"></div>
+        </div>
+        <div class="table-scroll">
+          <table id="benchmarkTable" class="bench-table"></table>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
