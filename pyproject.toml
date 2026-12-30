@@ -1,0 +1,14 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mindwire"
+version = "2.0.0"
+description = "MindWire — Live Neural Circuit Breaker & Selective Causal Repair for AI Agents"
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = []
+
+[project.optional-dependencies]
+gpu = ["torch>=2.1", "transformers>=4.45", "numpy>=1.24"]
